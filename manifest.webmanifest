@@ -1,0 +1,18 @@
+{
+  "name": "Website Pribadi Kamal",
+  "short_name": "Kamal",
+  "description": "Website pribadi Kamal, calon guru kelas PGMI.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fafaf6",
+  "theme_color": "#20744a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
