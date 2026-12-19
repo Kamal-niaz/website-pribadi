@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kamal – Belajar Baca</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff6df">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#fff6df;--ink:#2b2d42;--card:#fff;--coral:#ff6f4e;--blue:#2f9bff;--green:#2fb457;--sun:#ffc928;--line:#f0dfb4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1d2e;--ink:#fff4dc;--card:#2a2d44;--line:#3d4163}}
+:root[data-theme="dark"]{--bg:#1b1d2e;--ink:#fff4dc;--card:#2a2d44;--line:#3d4163}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Baloo 2',system-ui,sans-serif;font-weight:500}
+#app{max-width:560px;margin:0 auto;padding:14px 18px 40px;text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:48px}
+.stars{background:var(--card);border:3px solid var(--sun);border-radius:99px;padding:2px 16px;font-weight:800;font-size:1.2rem}
+.back{background:none;border:0;color:var(--ink);font:inherit;font-weight:700;font-size:1.1rem;padding:8px;cursor:pointer}
+h1{font-size:3.2rem;font-weight:800;line-height:1;margin:0}
+.bub{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:6px 16px;display:inline-block;font-size:1.15rem;margin:4px 0 14px}
+.mas{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.cats{display:flex;gap:8px;justify-content:center;margin:6px 0 12px}
+.cat{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;font:inherit;font-weight:700;font-size:1.05rem;padding:4px 16px;cursor:pointer}
+.cat[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.lv{background:var(--card);border-radius:18px;padding:8px 16px;margin-bottom:16px;font-weight:700}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--sun);border-radius:99px}
+.menu{display:grid;gap:12px}
+.big{display:flex;align-items:center;gap:16px;text-align:left;width:100%;border:0;border-radius:24px;padding:12px 20px;color:#fff;font:inherit;font-weight:800;font-size:1.4rem;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.big small{display:block;font-size:.95rem;font-weight:500;opacity:.92}
+.big .ic{font-size:2.3rem}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.picture{font-size:min(34vw,8.5rem);line-height:1.1;margin:10px 0 4px}
+.say{background:var(--card);border:3px solid var(--blue);color:var(--blue);border-radius:99px;font:inherit;font-weight:800;font-size:1.15rem;padding:6px 20px;cursor:pointer}
+.slots,.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:20px 0}
+.slot{min-width:54px;height:66px;padding:0 8px;border-radius:16px;border:3px dashed var(--line);display:grid;place-items:center;font-size:2rem;font-weight:800;background:var(--card)}
+.slot.on{border:3px solid var(--green);color:var(--green)}
+.key{min-width:66px;height:66px;padding:0 12px;border-radius:20px;border:0;background:var(--coral);color:#fff;font:inherit;font-weight:800;font-size:2rem;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.key:disabled{opacity:.25;box-shadow:none}
+.key.pic{width:min(28vw,110px);height:min(28vw,110px);background:var(--card);color:inherit;border:3px solid var(--line);font-size:3.2rem;box-shadow:0 5px 0 var(--line)}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.word{font-size:2.8rem;font-weight:800;letter-spacing:.08em;margin:4px 0}
+.win{position:fixed;inset:0;background:rgba(20,20,40,.6);display:grid;place-items:center;padding:20px;z-index:9}
+.win>div{background:var(--card);border-radius:32px;padding:20px 30px 26px;max-width:340px;width:100%;text-align:center}
+.win h2{font-size:1.9rem;margin:0}
+.win .big{justify-content:center;background:var(--green);margin-top:12px}
+.gift{background:var(--sun);color:#2b2d42;border-radius:16px;padding:4px 12px;font-weight:800;margin-top:6px}
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.item{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:12px;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.item b{display:block;font-size:2.4rem}
+.item[aria-pressed="true"]{border-color:var(--green)}
+.item:disabled{opacity:.55;cursor:default}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const D=[["KU-DA","🐴","h"],["I-KAN","🐟","h"],["SA-PI","🐮","h"],["A-YAM","🐔","h"],["UN-TA","🐫","h"],["RU-SA","🦌","h"],["BE-BEK","🦆","h"],["KA-TAK","🐸","h"],["GA-JAH","🐘","h"],["ZE-BRA","🦓","h"],["SI-NGA","🦁","h"],["BA-DAK","🦏","h"],["KU-CING","🐱","h"],["BU-RUNG","🐦","h"],["KE-LIN-CI","🐰","h"],["DA-UN","🍃","t"],["PA-DI","🌾","t"],["A-PEL","🍎","t"],["BU-NGA","🌸","t"],["PO-HON","🌳","t"],["TO-MAT","🍅","t"],["KU-BIS","🥬","t"],["CA-BAI","🌶️","t"],["JE-RUK","🍊","t"],["PI-SANG","🍌","t"],["MANG-GA","🥭","t"],["ANG-GUR","🍇","t"],["WOR-TEL","🥕","t"],["JA-GUNG","🌽","t"],["KAK-TUS","🌵","t"],["KE-LA-PA","🥥","t"],["SE-MANG-KA","🍉","t"]];
+const ITEMS=[["pita","🎀","Pita",10],["kacamata","😎","Kacamata",25],["topi","🎉","Topi pesta",50],["mahkota","👑","Mahkota",100]];
+const LV=["Pemula","Pintar","Hebat"];
+const app=document.getElementById('app');
+const s={p:0,cat:'all',wear:''};
+try{Object.assign(s,JSON.parse(localStorage.getItem('kamal')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('kamal',JSON.stringify(s))}catch(e){}};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>[...a].sort(()=>Math.random()-.5);
+const lvl=()=>s.p>=50?3:s.p>=20?2:1;
+function pool(){const m=[5,6,10][lvl()-1];return D.filter(d=>(s.cat==='all'||d[2]===s.cat)&&d[0].replace(/-/g,'').length<=m).map(d=>({w:d[0].replace(/-/g,''),sy:d[0].split('-'),e:d[1]}))}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.toLowerCase());u.lang='id-ID';u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+function acc(k){return({pita:'<g transform="translate(88 24)"><path d="M0 0L-14-9V9ZM0 0L14-9V9Z" fill="#ff5d8f"/><circle r="5" fill="#ff2d6f"/></g>',kacamata:'<g fill="rgba(47,155,255,.25)" stroke="#2b2d42" stroke-width="4"><circle cx="45" cy="62" r="13"/><circle cx="75" cy="62" r="13"/><path d="M58 62h4"/></g>',topi:'<path d="M42 30L60-8L78 30Z" fill="#ffc928" stroke="#e0a800" stroke-width="2"/><circle cx="60" cy="-8" r="5" fill="#ff5d8f"/>',mahkota:'<path d="M36 30L40 4L52 18L60 0L68 18L80 4L84 30Z" fill="#ffc928" stroke="#e0a800" stroke-width="2"/>'})[k]||''}
+function mascot(cheer,size){const m=cheer?'<path d="M50 74Q60 96 70 74Z" fill="#c0392b" stroke="#2b2d42" stroke-width="3" stroke-linejoin="round"/>':'<path d="M52 76Q60 85 68 76" fill="none" stroke="#2b2d42" stroke-width="3.5" stroke-linecap="round"/>';return `<svg class="mas" viewBox="0 -12 120 132" width="${size}" height="${size*1.1}" role="img" aria-label="Kamal, maskot"><circle cx="24" cy="38" r="13" fill="#6fdc8c"/><circle cx="96" cy="38" r="13" fill="#6fdc8c"/><circle cx="24" cy="38" r="6" fill="#ffb3c1"/><circle cx="96" cy="38" r="6" fill="#ffb3c1"/><circle cx="60" cy="70" r="44" fill="#6fdc8c"/><ellipse cx="60" cy="88" rx="26" ry="19" fill="#dff8e6"/><path d="M60 26C50 6 72 0 78 12C72 22 64 26 60 26Z" fill="#2fb457"/><circle cx="45" cy="62" r="8" fill="#2b2d42"/><circle cx="75" cy="62" r="8" fill="#2b2d42"/><circle cx="47.5" cy="59" r="3" fill="#fff"/><circle cx="77.5" cy="59" r="3" fill="#fff"/><ellipse cx="33" cy="76" rx="7" ry="5" fill="#ff9aa8" opacity=".75"/><ellipse cx="87" cy="76" rx="7" ry="5" fill="#ff9aa8" opacity=".75"/>${m}${acc(s.wear)}</svg>`}
+function bar(back){return `<div class="top">${back?' <button class="back" onclick="home()">‹ Kembali</button>':'<span></span>'}<span class="stars">⭐ ${s.p}</span></div>`}
+function win(w,next){s.p++;save();speak(w);const gift=ITEMS.find(i=>i[3]===s.p),up=s.p===20||s.p===50;const d=document.createElement('div');d.className='win';d.innerHTML=`<div>${mascot(true,110)}<h2>Hebat! +1 poin ⭐</h2><p class="word">${w}</p>${gift?`<div class="gift">Hadiah baru: ${gift[1]} ${gift[2]}!</div>`:''}${up?`<div class="gift">Naik ke level ${lvl()}!</div>`:''}<button class="big">Lanjut</button></div>`;d.querySelector('button').onclick=()=>{d.remove();next()};document.body.appendChild(d);d.querySelector('button').focus()}
+function wrong(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+function setCat(c){s.cat=c;save();home()}
+function home(){const L=lvl(),lo=[0,0,20,50][L],hi=[0,20,50,100][L],pr=Math.min(100,(s.p-lo)/(hi-lo)*100);const cats=[["all","Semua"],["h","🐾 Hewan"],["t","🌱 Tumbuhan"]];const g=[["susun","🧩","Susun Kata","Susun huruf jadi kata","--coral"],["suku","🧱","Suku Kata","Susun suku kata: ku-da","--sun"],["awal","🔤","Huruf Awal","Apa huruf pertamanya?","--blue"],["dengar","👂","Dengar dan Pilih","Dengar, pilih gambarnya","--green"]];app.innerHTML=bar(false)+mascot(false,130)+`<h1>Kamal</h1><div class="bub">Ayo belajar baca bersamaku!</div><div class="cats">${cats.map(c=>`<button class="cat" aria-pressed="${s.cat===c[0]}" onclick="setCat('${c[0]}')">${c[1]}</button>`).join('')}</div><div class="lv">Level ${L}: ${LV[L-1]} ${L<3?`<div class="bar"><i style="width:${pr}%"></i></div>`:'⭐'}</div><div class="menu">${g.map(x=>`<button class="big" style="background:var(${x[4]});${x[0]==='suku'?'color:#2b2d42':''}" onclick="${x[0]}()"><span class="ic">${x[1]}</span><span>${x[2]}<small>${x[3]}</small></span></button>`).join('')}<button class="big" style="background:#a259ff" onclick="hadiah()"><span class="ic">🎁</span><span>Hadiah Kamal<small>Tukar poin jadi aksesoris</small></span></button></div>`}
+function hadiah(){app.innerHTML=bar(true)+mascot(false,150)+`<h1 style="font-size:2rem">Hadiah Kamal</h1><p>Kumpulkan poin untuk membuka aksesoris.</p><div class="shop">${ITEMS.map(i=>{const ok=s.p>=i[3];return `<button class="item" ${ok?'':'disabled'} aria-pressed="${s.wear===i[0]}" onclick="wear('${i[0]}')"><b>${i[1]}</b>${i[2]}<br>${ok?(s.wear===i[0]?'Dipakai ✓':'Pakai'):'🔒 '+i[3]+' poin'}</button>`}).join('')}</div>`}
+function wear(k){s.wear=s.wear===k?'':k;save();hadiah()}
+function susun(){const {w,e}=rnd(pool());let pos=0;app.innerHTML=bar(true)+`<div class="picture">${e}</div><button class="say" id="s">🔊 Dengar</button><div class="slots">${[...w].map(()=>'<div class="slot"></div>').join('')}</div><div class="opts">${shuf([...w]).map(l=>`<button class="key">${l}</button>`).join('')}</div>`;document.getElementById('s').onclick=()=>speak(w);const sl=document.querySelectorAll('.slot');document.querySelectorAll('.key').forEach(b=>b.onclick=()=>{if(b.textContent===w[pos]){sl[pos].textContent=b.textContent;sl[pos].classList.add('on');b.disabled=true;pos++;if(pos===w.length)setTimeout(()=>win(w,susun),300)}else wrong(b)});speak(w)}
+function suku(){const {w,sy,e}=rnd(pool());let pos=0;app.innerHTML=bar(true)+`<div class="picture">${e}</div><button class="say" id="s">🔊 Dengar</button><div class="slots">${sy.map(()=>'<div class="slot"></div>').join('')}</div><div class="opts">${shuf(sy).map(x=>`<button class="key">${x.toLowerCase()}</button>`).join('')}</div>`;document.getElementById('s').onclick=()=>speak(w);const sl=document.querySelectorAll('.slot');document.querySelectorAll('.key').forEach(b=>b.onclick=()=>{if(b.textContent===sy[pos].toLowerCase()){sl[pos].textContent=b.textContent;sl[pos].classList.add('on');b.disabled=true;pos++;if(pos===sy.length)setTimeout(()=>win(w,suku),300)}else wrong(b)});speak(w)}
+function awal(){const {w,e}=rnd(pool());const f=w[0];const o=shuf([f,...shuf('ABDEIKLMNOPRSTUZ'.split('').filter(x=>x!==f)).slice(0,2)]);app.innerHTML=bar(true)+`<div class="picture">${e}</div><p class="word">_${w.slice(1)}</p><button class="say" id="s">🔊 Dengar</button><div class="opts">${o.map(l=>`<button class="key">${l}</button>`).join('')}</div>`;document.getElementById('s').onclick=()=>speak(w);document.querySelectorAll('.key').forEach(b=>b.onclick=()=>b.textContent===f?win(w,awal):wrong(b))}
+function dengar(){const P=pool(),c=rnd(P),o=shuf([c,...shuf(P.filter(x=>x!==c)).slice(0,2)]);app.innerHTML=bar(true)+`<p style="font-size:1.2rem;margin:18px 0">Tekan speaker, lalu pilih gambar yang cocok.</p><button class="big" id="s" style="background:var(--blue);justify-content:center;width:auto;margin:0 auto" aria-label="Dengar kata"><span class="ic">🔊</span></button><p class="word">${c.w}</p><div class="opts">${o.map(x=>`<button class="key pic" aria-label="${x.w}">${x.e}</button>`).join('')}</div>`;document.getElementById('s').onclick=()=>speak(c.w);document.querySelectorAll('.key').forEach((b,i)=>b.onclick=()=>o[i]===c?win(c.w,dengar):wrong(b));speak(c.w)}
+home();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body>
+</html>
